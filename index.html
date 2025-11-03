@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="浪漫的冬日爱心动画，满载温暖的爱情话语，送给最爱的人">
+    <meta name="keywords" content="爱心动画,冬日浪漫,爱情话语,雪花动画,情人节">
+    <meta name="author" content="Love Animation">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="冬日爱心 - 温暖的爱情动画">
+    <meta property="og:description" content="浪漫的冬日爱心动画，满载温暖的爱情话语，送给最爱的人">
+    <meta property="og:image" content="https://via.placeholder.com/1200x630/ff3366/ffffff?text=冬日爱心动画">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="冬日爱心 - 温暖的爱情动画">
+    <meta property="twitter:description" content="浪漫的冬日爱心动画，满载温暖的爱情话语，送给最爱的人">
+    <meta property="twitter:image" content="https://via.placeholder.com/1200x630/ff3366/ffffff?text=冬日爱心动画">
+    
+    <title>冬日爱心 - 温暖的爱情动画</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❤️</text></svg>">
+    <style>
+        body {
+            background-color: #0a0e29;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        /* 雪花样式 */
+        .snowflake {
+            position: absolute;
+            color: #fff;
+            font-size: 1em;
+            user-select: none;
+            z-index: 1;
+        }
+        
+        /* 星星样式 */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+        
+        .star {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+        
+        @keyframes twinkle {
+            0% { opacity: 0.2; }
+            100% { opacity: 1; }
+        }
+        
+        /* 爱心容器样式 */
+        .heart-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 300px;
+            height: 300px;
+            z-index: 2;
+        }
+        
+        /* 矩形样式 */
+        .rectangle {
+            position: absolute;
+            width: 120px;
+            height: 40px;
+            opacity: 0.9;
+            border-radius: 10px;
+            transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 2;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: bold;
+            color: white;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+            font-family: Arial, sans-serif;
+            padding: 6px 12px;
+            box-sizing: border-box;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        /* 矩形摇晃动画 */
+        @keyframes wobble {
+            0% { transform: translateX(0); }
+            15% { transform: translateX(-5px) rotate(-5deg); }
+            30% { transform: translateX(4px) rotate(3deg); }
+            45% { transform: translateX(-3px) rotate(-2deg); }
+            60% { transform: translateX(2px) rotate(1deg); }
+            75% { transform: translateX(-1px) rotate(-1deg); }
+            100% { transform: translateX(0) rotate(0); }
+        }
+        
+        .wobble-animation {
+            animation: wobble 1s ease-in-out;
+        }
+        
+        /* 爱心点位样式 */
+        .heart-point {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background-color: transparent;
+        }
+    </style>
+</head>
+<body>
+    <!-- 星星背景 -->
+    <div class="stars" id="stars"></div>
+    
+    <!-- 爱心容器 -->
+    <div class="heart-container" id="heartContainer"></div>
+    
+    <script>
+        // 创建星星
+        function createStars() {
+            const stars = document.getElementById('stars');
+            const count = 100;
+            
+            for (let i = 0; i < count; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                // 随机位置
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * window.innerHeight;
+                
+                // 随机大小
+                const size = Math.random() * 2;
+                
+                // 随机闪烁延迟
+                const delay = Math.random() * 5;
+                
+                star.style.left = `${x}px`;
+                star.style.top = `${y}px`;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.animationDelay = `${delay}s`;
+                
+                stars.appendChild(star);
+            }
+        }
+        
+        // 创建雪花
+        function createSnowflake() {
+            const snowflake = document.createElement('div');
+            snowflake.className = 'snowflake';
+            snowflake.innerHTML = '❄';
+            
+            // 随机位置和大小
+            const startPositionX = Math.random() * window.innerWidth;
+            const startOpacity = 0.5 + Math.random() * 0.5;
+            const size = (Math.random() * 0.8) + 0.2;
+            const timeToFall = 5 + Math.random() * 10;
+            
+            snowflake.style.left = `${startPositionX}px`;
+            snowflake.style.top = '-20px';
+            snowflake.style.opacity = startOpacity;
+            snowflake.style.fontSize = `${size}em`;
+            
+            document.body.appendChild(snowflake);
+            
+            // 雪花下落动画
+            let startTime = Date.now();
+            let animationFrame;
+            
+            function fall() {
+                const elapsedTime = (Date.now() - startTime) / 1000;
+                const progress = elapsedTime / timeToFall;
+                
+                if (progress >= 1) {
+                    snowflake.remove();
+                    return;
+                }
+                
+                const top = progress * (window.innerHeight + 20);
+                const wobble = Math.sin(elapsedTime * 2) * 10;
+                
+                snowflake.style.top = `${top}px`;
+                snowflake.style.transform = `translateX(${wobble}px) rotate(${wobble}deg)`;
+                
+                animationFrame = requestAnimationFrame(fall);
+            }
+            
+            animationFrame = requestAnimationFrame(fall);
+            
+            // 一段时间后移除雪花
+            setTimeout(() => {
+                cancelAnimationFrame(animationFrame);
+                if (snowflake.parentElement) {
+                    snowflake.remove();
+                }
+            }, timeToFall * 1000);
+        }
+        
+        // 爱心坐标点数组
+        function generateHeartPoints() {
+            const points = [];
+            const heartContainer = document.getElementById('heartContainer');
+            const containerWidth = heartContainer.offsetWidth;
+            const containerHeight = heartContainer.offsetHeight;
+            const centerX = containerWidth / 2;
+            const centerY = containerHeight / 2;
+            const size = Math.min(containerWidth, containerHeight) / 2 - 20;
+            
+            // 生成爱心轮廓的点
+            for (let angle = 0; angle < Math.PI * 2; angle += 0.05) {
+                // 爱心参数方程
+                const x = 16 * Math.pow(Math.sin(angle), 3);
+                const y = 13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle);
+                
+                // 缩放并移动到中心
+                const pointX = centerX + x * size / 16;
+                const pointY = centerY - y * size / 16;
+                
+                points.push({ x: pointX, y: pointY });
+            }
+            
+            return points;
+        }
+        
+        // 创建爱心点位标记
+        function createHeartPoints() {
+            const heartPoints = generateHeartPoints();
+            const heartContainer = document.getElementById('heartContainer');
+            
+            heartPoints.forEach((point, index) => {
+                const heartPoint = document.createElement('div');
+                heartPoint.className = 'heart-point';
+                heartPoint.style.left = `${point.x}px`;
+                heartPoint.style.top = `${point.y}px`;
+                heartPoint.dataset.index = index;
+                heartContainer.appendChild(heartPoint);
+            });
+            
+            return heartPoints;
+        }
+        
+        // 创建随机位置的矩形
+        function createRectangle(index, totalCount) {
+            const rectangle = document.createElement('div');
+            rectangle.className = 'rectangle';
+            
+            // 创建冬日爱情话语数组
+            const loveMessages = [
+                "我爱你", // 第一句
+                "天冷了，记得多穿衣服",
+                "雪花飘落时，想起你的温柔",
+                "冬夜漫长，有你就不孤单",
+                "愿做你冬日里的暖阳",
+                "雪再大，也要来看你",
+                "冷风吹过，想拥抱你",
+                "冬天的第一杯奶茶给你",
+                "下雪了，和你一起看雪花",
+                "寒冬腊月，心中有你就温暖",
+                "愿与你共度每个冬日",
+                "雪花是冬天给大地的情书",
+                "而你是上天给我的礼物",
+                "冬日暖阳不如你的笑容",
+                "雪夜里最想念的是你",
+                "愿为你融化所有冰雪",
+                "冬天很冷，但想你很暖",
+                "雪花纷飞，思君不见君",
+                "冬日里最美的风景是你",
+                "愿做你手中的暖手宝",
+                "雪停了，但对你的爱不停",
+                "冬夜星空，为你点亮",
+                "寒风刺骨，想你入骨",
+                "雪花飘零，情意绵绵",
+                "冬日阳光，不及你温暖",
+                "愿陪你看遍冬日雪景",
+                "雪夜漫漫，思君切切",
+                "冬天的童话里有你有我",
+                "雪花是我对你的思念",
+                "冬日里想和你喝热茶",
+                "雪地里留下我们的足迹",
+                "冬夜里想听你的声音",
+                "雪花飞舞，如我心跳",
+                "冬日暖炉，不如你怀抱",
+                "愿做你冬日里的小棉袄",
+                "雪夜深深，爱意浓浓",
+                "冬天再冷，有你就够了",
+                "雪花片片，都是我的心意",
+                "冬日里最想做的事是抱你",
+                "雪停风止，唯爱不息",
+                "冬夜星辰，见证我们的爱",
+                "愿与你在雪中漫步",
+                "冬日暖阳，照亮你我",
+                "雪花纷纷，情深深",
+                "冬天的故事从遇见你开始",
+                "雪夜里想和你说悄悄话",
+                "冬日里的每一天都想你",
+                "雪花是天空对大地的告白",
+                "而我对你的爱比雪更纯",
+                "冬夜漫长，因你而美好",
+                "愿做你冬日里的一缕阳光",
+                "雪花飘落，心中有你",
+                "冬天很美，你更美",
+                "雪夜里想和你看星星",
+                "冬日暖茶，不如你甜",
+                "愿陪你度过每个寒冬",
+                "雪花飞舞，如你在我心中",
+                "冬夜深沉，爱你更深",
+                "雪停了，但爱你不停",
+                "冬日里想和你堆雪人",
+                "雪花片片，诉说我的爱",
+                "冬夜星空下，许下爱的诺言",
+                "愿做你冬日里的温暖",
+                "雪夜漫漫，思君如雪",
+                "冬天的第一场雪想和你看",
+                "雪花纷飞，心中只有你",
+                "冬日阳光，温暖如你",
+                "愿与你在雪中留下回忆",
+                "雪夜里想拉着你的手",
+                "冬天再冷，心中有你就暖",
+                "雪花是冬天的诗，你是我的诗",
+                "冬夜深深，爱意切切",
+                "愿做你冬日里的小太阳",
+                "雪花飘零，情意不零",
+                "冬日里想和你一起看日出",
+                "雪夜星辰，不如你眼中的光",
+                "冬天的童话，因你而精彩",
+                "雪花纷纷，如我对你的思念",
+                "冬夜里想听你说爱我",
+                "愿陪你看遍人间雪景",
+                "雪花飞舞，心中满是你",
+                "冬日暖阳，照在你脸上最美",
+                "雪夜漫漫，有你不漫长",
+                "冬天的每一片雪花都想你",
+                "愿做你冬日里的避风港",
+                "雪花片片，都是爱的信号",
+                "冬夜深沉，想你更深",
+                "雪停风止，爱你不止",
+                "冬日里想和你一起喝热汤",
+                "雪花纷飞，如我心中的喜悦",
+                "冬夜星空，见证我们的情",
+                "愿与你共赏冬日美景",
+                "雪花飘落，心中念你",
+                "冬天很长，但有你就不长",
+                "雪夜里想和你说一万句爱你",
+                "冬日暖茶，温暖如你的爱",
+                "愿做你冬日里的贴心人",
+                "雪花飞舞，舞出我们的爱情",
+                "冬夜深深，爱你深深",
+                "雪停了，但想你不停",
+                "冬日里想和你一起看雪景",
+                "雪花片片，片片含情",
+                "冬夜星辰，照亮我们的路",
+                "愿与你在雪中许下心愿",
+                "雪花纷纷，纷纷是爱意",
+                "冬日阳光，不及你温柔",
+                "雪夜里想紧紧抱着你",
+                "冬天的故事，因你而温暖",
+                "愿做你冬日里的守护者",
+                "雪花飘零，零落成诗",
+                "冬夜漫漫，有你就甜",
+                "雪花是天使的眼泪，你是我的天使",
+                "冬日里想和你一起数雪花",
+                "雪夜深沉，情意更深",
+                "愿陪你走过每个冬天",
+                "雪花飞舞，舞动我的心",
+                "冬夜星空下，想吻你",
+                "雪停风止，唯情不息",
+                "冬日里想给你最温暖的拥抱",
+                "雪花片片，都是我的心",
+                "冬夜里想和你一起做梦",
+                "愿做你冬日里的小火炉",
+                "雪花纷飞，飞向你的心",
+                "冬日暖阳，暖不过你的笑",
+                "雪夜漫漫，想你绵绵",
+                "冬天的每一天都想陪你",
+                "雪花飘落，落在我心上",
+                "冬夜深深，爱你真真",
+                "愿与你共度温暖冬日",
+                "雪花飞舞，如我们的爱情",
+                "冬夜星辰，见证我的心",
+                "我爱你" // 最后一句
+            ];
+            
+            // 根据索引选择文本，确保第一句和最后一句是"我爱你"
+            let messageText;
+            if (index === 0) {
+                messageText = "我爱你";
+            } else if (index === totalCount - 1) {
+                messageText = "我爱你";
+            } else {
+                // 从第2句开始到倒数第2句，按顺序选择
+                const messageIndex = Math.min(index, loveMessages.length - 2);
+                messageText = loveMessages[messageIndex];
+            }
+            
+            rectangle.textContent = messageText;
+            
+            // 定义10种渐变颜色方案
+            const gradients = [
+                'linear-gradient(45deg, #ff6b6b, #ff8e8e)', // 红色渐变
+                'linear-gradient(45deg, #ff3366, #ff6699)', // 粉红渐变
+                'linear-gradient(45deg, #ff4757, #ff6b7a)', // 珊瑚红渐变
+                'linear-gradient(45deg, #e84393, #fd79a8)', // 玫瑰粉渐变
+                'linear-gradient(45deg, #d63031, #e17055)', // 深红渐变
+                'linear-gradient(45deg, #fd79a8, #fdcb6e)', // 粉橙渐变
+                'linear-gradient(45deg, #a29bfe, #fd79a8)', // 紫粉渐变
+                'linear-gradient(45deg, #ff7675, #fab1a0)', // 桃红渐变
+                'linear-gradient(45deg, #e84393, #a29bfe)', // 紫红渐变
+                'linear-gradient(45deg, #ff6348, #ff9ff3)'  // 橙粉渐变
+            ];
+            
+            // 随机选择一个渐变
+            const randomGradient = gradients[Math.floor(Math.random() * gradients.length)];
+            rectangle.style.background = randomGradient;
+            
+            // 随机选择边缘位置
+            const edge = Math.floor(Math.random() * 4); // 0: 上, 1: 右, 2: 下, 3: 左
+            let x, y;
+            
+            switch (edge) {
+                case 0: // 上边缘
+                    x = Math.random() * window.innerWidth;
+                    y = -60;
+                    break;
+                case 1: // 右边缘
+                    x = window.innerWidth + 60;
+                    y = Math.random() * window.innerHeight;
+                    break;
+                case 2: // 下边缘
+                    x = Math.random() * window.innerWidth;
+                    y = window.innerHeight + 60;
+                    break;
+                case 3: // 左边缘
+                    x = -60;
+                    y = Math.random() * window.innerHeight;
+                    break;
+            }
+            
+            rectangle.style.left = `${x}px`;
+            rectangle.style.top = `${y}px`;
+            
+            document.body.appendChild(rectangle);
+            
+            return rectangle;
+        }
+        
+        // 将矩形移动到爱心点位
+        function moveRectangleToHeartPoint(rectangle, point) {
+            setTimeout(() => {
+                // 添加摇晃动画类
+                rectangle.classList.add('wobble-animation');
+                
+                // 设置最终位置
+                rectangle.style.left = `${point.x}px`;
+                rectangle.style.top = `${point.y}px`;
+                rectangle.style.width = '60px';
+                rectangle.style.height = '20px';
+                rectangle.style.borderRadius = '6px';
+                rectangle.style.fontSize = '8px';
+                rectangle.style.padding = '3px 6px';
+                
+                // 动画完成后移除过渡效果，使元素保持在最终位置
+                setTimeout(() => {
+                    rectangle.style.transition = 'none';
+                    rectangle.classList.remove('wobble-animation');
+                }, 2000);
+            }, 10);
+        }
+        
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            // 创建星星
+            createStars();
+            
+            // 持续创建雪花
+            setInterval(createSnowflake, 200);
+            
+            // 创建爱心
+            const heartPoints = createHeartPoints();
+            let currentPointIndex = 0;
+            const totalPoints = heartPoints.length;
+            
+            // 每0.5秒创建一个新矩形并移动到爱心点位
+            const interval = setInterval(() => {
+                if (currentPointIndex >= totalPoints) {
+                    clearInterval(interval);
+                    return;
+                }
+                
+                const rectangle = createRectangle(currentPointIndex, totalPoints);
+                moveRectangleToHeartPoint(rectangle, heartPoints[currentPointIndex]);
+                currentPointIndex++;
+            }, 500);
+        });
+    </script>
+</body>
+</html>
